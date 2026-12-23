@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A La Par Espumosos · Catálogo</title>
+<meta name="description" content="Espumantes de bodega familiar en General Alvear, Mendoza. Conocé las líneas Cataleya, A La Par y Gustavo Agostini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Tailwind (opcional, para animaciones). Ojo: resetea estilos, revisá el diseño si lo activás. -->
+<!-- <script src="https://cdn.tailwindcss.com"></script> -->
+</head>
+<body>
+
+<a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+<!-- ===================== MENÚ ===================== -->
+<header class="top">
+  <div class="top__in">
+    <a class="logo" href="#inicio">A La Par<small>Espumosos · Mendoza</small></a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== INICIO ===================== -->
+<section class="hero" id="inicio">
+  <!-- Burbujas animadas del fondo (las crea js/main.js) -->
+  <div class="burbujas" id="burbujas" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__texto">
+      <p class="pre">Bodega familiar · General Alvear, Mendoza</p>
+      <h1>Pasión por las burbujas</h1>
+      <p class="lema lema--hero">Cada burbuja cuenta una historia.</p>
+      <p class="hero__bajada">Espumantes elaborados con tiempo y oficio en el sur mendocino, para compartir los momentos que quedan en la memoria.</p>
+      <div class="acciones">
+        <a class="btn btn--linea" href="#catalogo">Ver la colección</a>
+        <div class="compra-hero" id="heroComprar">
+          <a class="btn btn--sal is-off" href="#" aria-disabled="true" tabindex="-1">Comprar</a>
+          <span class="nota">Próximamente disponible</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botellas de la portada: cambiá src para elegir otras -->
+    <div class="hero__botellas" aria-hidden="true">
+      <img class="b1" src="img/cataleya-dulce-natural.png" alt="">
+      <img class="b2" src="img/a-la-par-extra-brut.png" alt="">
+      <img class="b3" src="img/agostini-cuvee-brut-nature.png" alt="">
+      <img class="b4" src="img/agostini-rose.png" alt="">
+      <img class="b5" src="img/cataleya-extra-brut.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NUESTRA ESENCIA ===================== -->
+<section class="bloque" id="esencia">
+  <div class="wrap dos">
+    <figure class="foto"><img src="img/esencia.jpg" alt="Manos sosteniendo un racimo de uvas" loading="lazy"></figure>
+    <div class="dos__texto">
+      <p class="pre">Nuestra esencia</p>
+      <h2>Cada botella tiene una historia</h2>
+      <span class="raya"></span>
+      <p>Desde General Alvear, A La Par une tierra, familia, conocimiento y pasión por las burbujas. Cada espumante nace de una manera distinta de entender el tiempo, el trabajo y el encuentro.</p>
+      <a class="enlace" href="#historia">Conocé nuestra historia</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATÁLOGO ===================== -->
+<section class="bloque catalogo" id="catalogo">
+  <div class="wrap">
+    <header class="cab">
+      <p class="pre">La colección</p>
+      <h2>Nuestros espumantes</h2>
+      <p class="lema">Elegí tu próxima historia.</p>
+    </header>
+    <!-- Las tarjetas se generan desde js/productos.js -->
+    <div id="lineas"></div>
+    <noscript><p class="cab">Activá JavaScript para ver el catálogo.</p></noscript>
+  </div>
+</section>
+
+<!-- ===================== FILOSOFÍA ===================== -->
+<section class="bloque filosofia" id="filosofia">
+  <div class="wrap">
+    <header class="cab">
+      <p class="pre">Filosofía</p>
+      <h2>Cada momento tiene su burbuja</h2>
+    </header>
+    <ul class="momentos">
+      <li><h3>Para compartir</h3><p>Burbujas que acompañan encuentros, mesas largas y conversaciones que se extienden.</p></li>
+      <li><h3>Para celebrar</h3><p>El brillo justo para los momentos que merecen un brindis memorable.</p></li>
+      <li><h3>Para regalar</h3><p>Una botella que dice lo que las palabras no alcanzan a expresar.</p></li>
+      <li><h3>Sin apuro</h3><p>Tiempo, silencio y una copa. El placer de no tener prisa.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== NUESTRA HISTORIA ===================== -->
+<section class="bloque" id="historia">
+  <div class="wrap dos">
+    <figure class="foto"><img src="img/legado.jpg" alt="Mariela Gallardo y Gustavo Agostini brindando" loading="lazy"></figure>
+    <div class="dos__texto">
+      <p class="pre">Identidad y legado</p>
+      <h2>El legado detrás de cada botella</h2>
+      <span class="raya"></span>
+      <p>A La Par nació de la unión de dos familias y de una historia ligada a la tierra mendocina. Desde General Alvear, Mariela Gallardo y Gustavo Agostini comparten raíces, oficio y una misma pasión por las burbujas.</p>
+      <div class="firmas">
+        <div><strong>Mariela Gallardo</strong><span>Sommelier</span></div>
+        <div><strong>Gustavo Agostini</strong><span>Ing. agrónomo y enólogo</span></div>
+      </div>
+      <a class="btn btn--linea" href="https://alaparespumosos.com/" target="_blank" rel="noopener">Conocé la historia completa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="bloque contacto" id="contacto">
+  <div class="wrap">
+    <header class="cab">
+      <p class="pre">Hablemos</p>
+      <h2>Contanos qué estás buscando</h2>
+      <p class="cab__texto">Consultas, pedidos por mayor o visitas a la bodega. Te respondemos a la brevedad.</p>
+    </header>
+    <!-- Formulario: funciona en Netlify (Netlify Forms). -->
+    <form class="form" name="contacto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="bot">
+      <input type="hidden" name="form-name" value="contacto">
+      <p hidden><label>No completar <input name="bot"></label></p>
+      <label class="campo"><span>Nombre *</span><input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
+      <label class="campo"><span>Email *</span><input name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label>
+      <label class="campo campo--full"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" placeholder="Opcional"></label>
+      <label class="campo campo--full"><span>Mensaje *</span><textarea name="mensaje" required placeholder="Contanos qué necesitás"></textarea></label>
+      <label class="check campo--full"><input type="checkbox" name="acepto" required><span>Acepto la <a href="privacidad.html">Política de privacidad</a> y los <a href="terminos.html">Términos y condiciones</a>.</span></label>
+      <div class="form__acciones campo--full">
+        <button class="btn btn--sal" type="submit">Enviar consulta</button>
+        <a class="enlace" href="https://wa.me/5492995879290" target="_blank" rel="noopener">O escribinos por WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="pie">
+  <div class="wrap pie__grid">
+    <div>
+      <p class="pie__marca">A La Par Espumosos</p>
+      <p class="lema lema--pie">Pasión por las burbujas.</p>
+      <address>Orsili 436, General Alvear<br>Mendoza, Argentina</address>
+    </div>
+    <div>
+      <h2 class="pie__tit">Navegación</h2>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#historia">Nuestra historia</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="privacidad.html">Política de privacidad</a></li>
+        <li><a href="terminos.html">Términos y condiciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="pie__tit">Conectá con nosotros</h2>
+      <ul>
+        <li><a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5492995879290" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:contacto@alaparespumosos.com">Correo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pie__legal">
+    <p>Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+    <p>© <span id="anio">2026</span> A La Par Espumosos</p>
+  </div>
+</footer>
+
+<script src="js/productos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

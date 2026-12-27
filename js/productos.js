@@ -94,6 +94,19 @@ const LINEAS = [
         temperatura: "",
         imagen: "img/a-la-par-edicion-especial-pinot-noir.png",
         link: ""
+      },
+      {
+        nombre: "Brut Nature Edición Especial",
+        nombreCompleto: "A La Par Brut Nature Edición Especial",
+        metodo: "Edición especial · Charmat largo",
+        crianza: "4 a 6 meses en lías",
+        varietales: "Chardonnay y Pinot Noir",
+        descripcion: "La sutileza del Chardonnay y la persistencia del Pinot Noir, sin azúcar agregada. El tiempo en lías aporta una delicada complejidad a esta edición especial de partida limitada.",
+        notas: "",
+        maridaje: "",
+        temperatura: "",
+        imagen: "img/a-la-par-brut-nature-edicion-especial.png",
+        link: ""
       }
     ]
   },

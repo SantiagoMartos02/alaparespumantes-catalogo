@@ -7,7 +7,7 @@
 <meta name="description" content="Espumantes de bodega familiar en General Alvear, Mendoza. Conocé las líneas Cataleya, A La Par y Gustavo Agostini.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
 <!-- Tailwind (opcional, para animaciones). Ojo: resetea estilos, revisá el diseño si lo activás. -->
 <!-- <script src="https://cdn.tailwindcss.com"></script> -->
@@ -15,6 +15,9 @@
 <body>
 
 <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+<!-- Burbujas animadas en toda la página (las crea js/main.js) -->
+<div class="burbujas" id="burbujas" aria-hidden="true"></div>
 
 <!-- ===================== MENÚ ===================== -->
 <header class="top">
@@ -35,8 +38,6 @@
 
 <!-- ===================== INICIO ===================== -->
 <section class="hero" id="inicio">
-  <!-- Burbujas animadas del fondo (las crea js/main.js) -->
-  <div class="burbujas" id="burbujas" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__texto">
       <p class="pre">Bodega familiar · General Alvear, Mendoza</p>
@@ -66,7 +67,7 @@
 <!-- ===================== NUESTRA ESENCIA ===================== -->
 <section class="bloque" id="esencia">
   <div class="wrap dos">
-    <figure class="foto"><img src="img/esencia.jpg" alt="Manos sosteniendo un racimo de uvas" loading="lazy"></figure>
+    <figure class="foto"><img src="img/esencia.jpg" alt="Los espumantes de A La Par en fila sobre una mesa" loading="lazy"></figure>
     <div class="dos__texto">
       <p class="pre">Nuestra esencia</p>
       <h2>Cada botella tiene una historia</h2>
@@ -99,10 +100,10 @@
       <h2>Cada momento tiene su burbuja</h2>
     </header>
     <ul class="momentos">
-      <li><h3>Para compartir</h3><p>Burbujas que acompañan encuentros, mesas largas y conversaciones que se extienden.</p></li>
-      <li><h3>Para celebrar</h3><p>El brillo justo para los momentos que merecen un brindis memorable.</p></li>
-      <li><h3>Para regalar</h3><p>Una botella que dice lo que las palabras no alcanzan a expresar.</p></li>
-      <li><h3>Sin apuro</h3><p>Tiempo, silencio y una copa. El placer de no tener prisa.</p></li>
+      <li><figure class="momento__foto"><img src="img/compartir.jpg" alt="Mesa servida para una cena con espumantes" loading="lazy"></figure><h3>Para compartir</h3><p>Burbujas que acompañan encuentros, mesas largas y conversaciones que se extienden.</p></li>
+      <li><figure class="momento__foto"><img src="img/celebrar.jpg" alt="Gustavo Agostini sirviendo espumante en una copa" loading="lazy"></figure><h3>Para celebrar</h3><p>El brillo justo para los momentos que merecen un brindis memorable.</p></li>
+      <li><figure class="momento__foto"><img src="img/regalar.jpg" alt="Gustavo Agostini mostrando una botella de Gustavo Agostini" loading="lazy"></figure><h3>Para regalar</h3><p>Una botella que dice lo que las palabras no alcanzan a expresar.</p></li>
+      <li><figure class="momento__foto"><img src="img/sin-apuro.jpg" alt="Gustavo Agostini observando una copa" loading="lazy"></figure><h3>Sin apuro</h3><p>Tiempo, silencio y una copa. El placer de no tener prisa.</p></li>
     </ul>
   </div>
 </section>
@@ -110,7 +111,7 @@
 <!-- ===================== NUESTRA HISTORIA ===================== -->
 <section class="bloque" id="historia">
   <div class="wrap dos">
-    <figure class="foto"><img src="img/legado.jpg" alt="Mariela Gallardo y Gustavo Agostini brindando" loading="lazy"></figure>
+    <figure class="foto foto--retrato"><img src="img/legado.jpg" alt="Mariela Gallardo y Gustavo Agostini" loading="lazy"></figure>
     <div class="dos__texto">
       <p class="pre">Identidad y legado</p>
       <h2>El legado detrás de cada botella</h2>
@@ -144,7 +145,7 @@
       <label class="check campo--full"><input type="checkbox" name="acepto" required><span>Acepto la <a href="privacidad.html">Política de privacidad</a> y los <a href="terminos.html">Términos y condiciones</a>.</span></label>
       <div class="form__acciones campo--full">
         <button class="btn btn--sal" type="submit">Enviar consulta</button>
-        <a class="enlace" href="https://wa.me/5492995879290" target="_blank" rel="noopener">O escribinos por WhatsApp</a>
+        <a class="enlace" href="https://wa.me/5492613647659" target="_blank" rel="noopener">O escribinos por WhatsApp</a>
       </div>
     </form>
   </div>
@@ -174,9 +175,9 @@
     <div>
       <h2 class="pie__tit">Conectá con nosotros</h2>
       <ul>
-        <li><a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://wa.me/5492995879290" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="mailto:contacto@alaparespumosos.com">Correo</a></li>
+        <li><a href="https://www.instagram.com/alaparespumosos/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5492613647659" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:hola@alaparespumosos.com">Correo</a></li>
       </ul>
     </div>
   </div>

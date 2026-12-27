@@ -19,10 +19,10 @@
   --oliva: #33332d;        /* pie de página */
   --linea: rgba(34, 32, 28, .16);
 
-  /* Tipografías (las mismas familias de las etiquetas) */
-  --titulos: "Cinzel", "Times New Roman", serif;   /* como "BLANC DE NOIR" / "SAUVIGNON BLANC" */
-  --firma: "Allura", "Brush Script MT", cursive;   /* como la firma "Gustavo Agostini" */
-  --texto: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Tipografías */
+  --titulos: "Playfair Display", "Times New Roman", serif;  /* títulos, siempre en mayúsculas */
+  --firma: "Alex Brush", "Brush Script MT", cursive;       /* frases en cursiva, como la firma de las etiquetas */
+  --texto: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;   /* oraciones, descripciones y botones */
 
   /* Medidas */
   --ancho: 1120px;
@@ -39,7 +39,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 68px;   /* main.js lo ajusta a la altura real del menú */
 }
 
 body {
@@ -94,7 +94,16 @@ h4 {
   font-family: var(--titulos);
   font-weight: 400;
   line-height: 1.15;
-  letter-spacing: .02em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Otros textos que usan la letra de títulos, también en mayúsculas */
+.logo,
+.pie__marca,
+.firmas strong {
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
 
 h2 {
@@ -121,7 +130,7 @@ h2 {
 /* Frase en letra manuscrita, como la firma de las etiquetas */
 .lema {
   font-family: var(--firma);
-  font-size: 2rem;
+  font-size: 2.25rem;  /* Alex Brush es chica: un poco más grande */
   line-height: 1.2;
   color: var(--oro);
   margin-top: 6px;
@@ -287,7 +296,8 @@ h2 {
   border-bottom: 1px solid transparent;
 }
 
-.menu a:hover {
+.menu a:hover,
+.menu a[aria-current="true"] {
   color: var(--tinta);
   border-color: var(--oro);
 }
@@ -296,7 +306,7 @@ h2 {
 .hero {
   position: relative;
   padding: 72px 0 0;
-  background: linear-gradient(180deg, var(--fondo-claro) 0%, var(--fondo) 100%);
+  background: linear-gradient(180deg, rgba(249, 247, 242, .7) 0%, rgba(243, 239, 230, 0) 100%);
   overflow: hidden;
 }
 
@@ -318,7 +328,7 @@ h2 {
 }
 
 .lema--hero {
-  font-size: 2.3rem;
+  font-size: 2.6rem;
   margin-top: 14px;
 }
 
@@ -382,18 +392,26 @@ h2 {
   to   { opacity: 1; transform: none; }
 }
 
-/* ===== BURBUJAS DEL FONDO (portada) =====
+/* ===== BURBUJAS (toda la página) =====
+   Suben por el fondo de toda la página, detrás de fotos y tarjetas.
    Cantidad: js/main.js (variable CANTIDAD_BURBUJAS).
-   Color y transparencia: .burbuja { background } */
+   Color: regla .burbuja (abajo). Transparencia: --op en main.js */
 .burbujas {
-  position: absolute;
+  position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  z-index: 0;              /* detrás del contenido: no pasan por fotos ni tarjetas */
 }
 
 .hero__in {
+  position: relative;
+  z-index: 1;
+}
+
+/* El contenido va por encima de la capa de burbujas */
+main,
+.pie {
   position: relative;
   z-index: 1;
 }
@@ -402,12 +420,13 @@ h2 {
   position: absolute;
   bottom: -40px;
   border-radius: 50%;
+  /* Dorado champagne suave: mismo tono, más claro y sin brillo */
   background: radial-gradient(circle at 32% 30%,
-              rgba(255, 255, 255, .95) 0%,
-              rgba(232, 214, 168, .55) 35%,
-              rgba(190, 160, 100, .18) 70%,
-              rgba(190, 160, 100, 0) 100%);
-  box-shadow: inset 0 0 0 1px rgba(160, 128, 70, .22);
+              rgba(250, 242, 222, .85) 0%,
+              rgba(226, 198, 140, .60) 40%,
+              rgba(190, 154, 88, .32) 75%,
+              rgba(190, 154, 88, .06) 100%);
+  box-shadow: inset 0 0 0 1px rgba(150, 116, 58, .30);
   opacity: 0;
   animation: burbujear linear infinite;
 }
@@ -444,6 +463,18 @@ h2 {
   object-fit: cover;
 }
 
+/* Foto vertical (Nuestra historia) */
+.foto--retrato {
+  aspect-ratio: 4 / 5;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+}
+
+.foto--retrato img {
+  object-position: center top;
+}
+
 .dos__texto p {
   color: var(--suave);
   max-width: 48ch;
@@ -451,7 +482,7 @@ h2 {
 
 /* ===== CATÁLOGO ===== */
 .catalogo {
-  background: var(--fondo-claro);
+  background: rgba(249, 247, 242, .6);
   border-top: 1px solid var(--linea);
   border-bottom: 1px solid var(--linea);
 }
@@ -581,7 +612,7 @@ h2 {
 .card__compra {
   padding-top: 24px;
   padding-bottom: 26px;
-  align-self: end;
+  align-self: start;       /* "Ver info" queda a la misma altura en todas las tarjetas */
   display: grid;
   gap: 10px;
 }
@@ -709,7 +740,26 @@ body:has(.modal[open]) {
 }
 
 .momentos li {
-  padding: 36px 28px;
+  padding: 0 0 32px;
+}
+
+/* Foto de cada momento (vertical 3:4) */
+.momento__foto {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--escenario);
+  margin-bottom: 24px;
+}
+
+.momento__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.momentos h3,
+.momentos p {
+  padding: 0 24px;
 }
 
 .momentos li + li {
@@ -752,7 +802,7 @@ body:has(.modal[open]) {
 
 /* ===== CONTACTO ===== */
 .contacto {
-  background: var(--fondo-claro);
+  background: rgba(249, 247, 242, .6);
   border-top: 1px solid var(--linea);
 }
 
@@ -853,6 +903,7 @@ body:has(.modal[open]) {
 }
 
 .pie__tit {
+  text-transform: none;
   font-family: var(--texto);
   font-weight: 400;
   font-size: .95rem;

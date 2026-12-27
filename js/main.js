@@ -12,7 +12,8 @@
     return n;
   }
 
-  /* Botón de compra. Siempre ocupa el mismo alto (botones + nota),
+  /* Botón de compra. "Próximamente disponible" aparece mientras el producto no tenga link.
+     Siempre ocupa el mismo alto (Ver info + Comprar),
      así todas las tarjetas quedan alineadas, tengan link o no. */
   function botonComprar(p) {
     var a = el("a", "btn btn--full", "Comprar " + p.nombre);
@@ -39,7 +40,7 @@
     info.addEventListener("click", function () { abrirInfo(p, info); });
     caja.appendChild(info);
     caja.appendChild(botonComprar(p));
-    caja.appendChild(el("span", "nota", p.link ? "La compra se abre en otra pestaña" : "Próximamente disponible"));
+    if (!p.link) caja.appendChild(el("span", "nota", "Próximamente disponible"));
     return caja;
   }
 
@@ -100,7 +101,7 @@
     var acc = modal.querySelector(".modal__acciones");
     acc.innerHTML = "";
     acc.appendChild(botonComprar(p));
-    acc.appendChild(el("span", "nota", p.link ? "La compra se abre en otra pestaña" : "Próximamente disponible"));
+    if (!p.link) acc.appendChild(el("span", "nota", "Próximamente disponible"));
 
     if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
     modal.querySelector(".modal__cerrar").focus();
@@ -168,8 +169,8 @@
     hero.querySelector(".nota").textContent = "Se abre la tienda en otra pestaña";
   }
 
-  /* Burbujas de la portada: tamaño, posición y velocidad al azar */
-  var CANTIDAD_BURBUJAS = window.innerWidth < 640 ? 14 : 26;
+  /* Burbujas de toda la página: tamaño, posición y velocidad al azar */
+  var CANTIDAD_BURBUJAS = window.innerWidth < 640 ? 12 : 22;
   var capa = document.getElementById("burbujas");
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (capa && !quieto) {
@@ -182,10 +183,39 @@
       b.style.animationDuration = (9 + Math.random() * 10) + "s";
       b.style.animationDelay = (-Math.random() * 18) + "s";
       b.style.setProperty("--vaiven", (Math.random() * 30 - 15) + "px");
-      b.style.setProperty("--op", (0.35 + Math.random() * 0.45).toFixed(2));
+      b.style.setProperty("--op", (0.4 + Math.random() * 0.3).toFixed(2));
       capa.appendChild(b);
     }
   }
+
+  /* Menú: cada sección queda justo debajo del menú al tocar un link,
+     y el link de la sección que se está viendo queda marcado */
+  var menu = document.querySelector(".top");
+  function ajustarMenu() {
+    if (menu) document.documentElement.style.scrollPaddingTop = menu.offsetHeight + "px";
+  }
+  ajustarMenu();
+  window.addEventListener("resize", ajustarMenu);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarMenu);
+
+  var links = document.querySelectorAll('.menu a[href^="#"]');
+  var secciones = [];
+  links.forEach(function (a) {
+    var s = document.querySelector(a.getAttribute("href"));
+    if (s) secciones.push({ link: a, seccion: s });
+  });
+  function marcarActivo() {
+    var limite = (menu ? menu.offsetHeight : 0) + 8, actual = secciones[0];
+    secciones.forEach(function (x) {
+      if (x.seccion.getBoundingClientRect().top <= limite) actual = x;
+    });
+    secciones.forEach(function (x) {
+      if (x === actual) x.link.setAttribute("aria-current", "true");
+      else x.link.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", marcarActivo, { passive: true });
+  marcarActivo();
 
   var y = document.getElementById("anio");
   if (y) y.textContent = new Date().getFullYear();

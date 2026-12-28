@@ -15,9 +15,13 @@ En `js/productos.js`, pegá la URL del producto de Tienda Nube en `link`.
 Vacío = botón "Próximamente disponible".
 
 ## Pendientes
-- Usuario de Instagram (`TU_USUARIO`) y mail en `index.html`
 - Datos resaltados en amarillo en `privacidad.html` y `terminos.html`
 - Foto real de Gustavo Agostini Blanc de Blanc
+
+## Íconos y redes
+- `favicon.ico`, `icono-192.png`, `icono-512.png`, `apple-touch-icon.png` en la raíz
+- `img/og-portada.jpg` (1200×630): imagen que aparece al compartir el link
+- Si cambia la dirección del sitio, actualizar `og:url`, `og:image` y `canonical` en `index.html`
 
 ## Deploy
 Netlify: conectar el repo (sin comando de build, carpeta raíz `/`).

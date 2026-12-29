@@ -612,121 +612,13 @@ main,
 .card__compra {
   padding-top: 24px;
   padding-bottom: 26px;
-  align-self: start;       /* "Ver info" queda a la misma altura en todas las tarjetas */
+  align-self: start;       /* el botón queda a la misma altura en todas las tarjetas */
   display: grid;
   gap: 10px;
 }
 
 .card__compra .nota {
   margin-top: 0;
-}
-
-/* ===== VENTANA "VER INFO" ===== */
-.modal {
-  margin: auto;            /* centra la ventana (el reseteo general la saca de lugar) */
-  width: min(900px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  padding: 0;
-  border: 0;
-  background: var(--fondo-claro);
-  color: var(--tinta);
-  overflow: auto;
-}
-
-.modal[open] {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  animation: abrirModal .25s ease-out;
-}
-
-.modal::backdrop {
-  background: rgba(34, 32, 28, .55);
-}
-
-body:has(.modal[open]) {
-  overflow: hidden;
-}
-
-@keyframes abrirModal {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: none; }
-}
-
-.modal__cerrar {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--linea);
-  background: var(--fondo-claro);
-  color: var(--tinta);
-  font-size: 1.6rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.modal__cerrar:hover {
-  background: var(--tinta);
-  color: var(--fondo);
-}
-
-.modal__foto {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
-  background: linear-gradient(180deg, #efe9dc 0%, var(--escenario) 100%);
-}
-
-.modal__foto img {
-  max-height: 460px;
-  width: auto;
-  filter: drop-shadow(0 10px 14px rgba(34, 32, 28, .2));
-}
-
-.modal__texto {
-  padding: 48px 40px 40px;
-}
-
-.modal__linea {
-  font-size: .85rem;
-  color: var(--oro);
-}
-
-.modal__titulo {
-  font-size: 1.7rem;
-  line-height: 1.2;
-  margin: 6px 0 4px;
-}
-
-.modal__metodo {
-  color: var(--suave);
-  font-size: .95rem;
-}
-
-.modal__desc {
-  margin-top: 18px;
-  color: var(--suave);
-}
-
-.modal__bloque {
-  margin-top: 18px;
-}
-
-.modal__bloque h4 {
-  font-size: 1rem;
-  margin-bottom: 4px;
-}
-
-.modal__bloque p {
-  color: var(--suave);
-  font-size: .95rem;
-}
-
-.modal__acciones {
-  margin-top: 28px;
 }
 
 /* ===== FILOSOFÍA ===== */
@@ -1063,22 +955,6 @@ body:has(.modal[open]) {
 
   .momentos {
     grid-template-columns: 1fr;
-  }
-
-  .modal[open] {
-    grid-template-columns: 1fr;
-  }
-
-  .modal__foto {
-    padding: 28px 16px;
-  }
-
-  .modal__foto img {
-    max-height: 280px;
-  }
-
-  .modal__texto {
-    padding: 28px 22px 30px;
   }
 
   .momentos li + li {

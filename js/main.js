@@ -13,7 +13,7 @@
   }
 
   /* Botón de compra. "Próximamente disponible" aparece mientras el producto no tenga link.
-     Siempre ocupa el mismo alto (Ver info + Comprar),
+     Siempre ocupa el mismo alto,
      así todas las tarjetas quedan alineadas, tengan link o no. */
   function botonComprar(p) {
     var a = el("a", "btn btn--full", "Comprar " + p.nombre);
@@ -34,77 +34,9 @@
 
   function compra(p) {
     var caja = el("div", "card__compra");
-    var info = el("button", "btn btn--linea btn--full", "Ver info");
-    info.type = "button";
-    info.setAttribute("aria-label", "Ver info de " + p.nombreCompleto);
-    info.addEventListener("click", function () { abrirInfo(p, info); });
-    caja.appendChild(info);
     caja.appendChild(botonComprar(p));
     if (!p.link) caja.appendChild(el("span", "nota", "Próximamente disponible"));
     return caja;
-  }
-
-  /* ---------- Ventana "Ver info" ---------- */
-  var modal = el("dialog", "modal");
-  modal.setAttribute("aria-labelledby", "modalTitulo");
-  modal.innerHTML =
-    '<button type="button" class="modal__cerrar" aria-label="Cerrar">&times;</button>' +
-    '<div class="modal__foto"><img alt=""></div>' +
-    '<div class="modal__texto">' +
-      '<p class="modal__linea"></p>' +
-      '<h3 class="modal__titulo" id="modalTitulo"></h3>' +
-      '<p class="modal__metodo"></p>' +
-      '<dl class="ficha modal__ficha"></dl>' +
-      '<p class="modal__desc"></p>' +
-      '<div class="modal__extra"></div>' +
-      '<div class="modal__acciones"></div>' +
-    '</div>';
-  document.body.appendChild(modal);
-  var volverA = null;
-
-  function cerrarInfo() {
-    if (modal.open) modal.close();
-  }
-
-  modal.querySelector(".modal__cerrar").addEventListener("click", cerrarInfo);
-  /* Cerrar tocando afuera de la ventana */
-  modal.addEventListener("click", function (e) { if (e.target === modal) cerrarInfo(); });
-  modal.addEventListener("close", function () { if (volverA) volverA.focus(); });
-
-  function abrirInfo(p, boton) {
-    volverA = boton;
-    var img = modal.querySelector(".modal__foto img");
-    img.src = p.imagen;
-    img.alt = "Botella de " + p.nombreCompleto;
-    modal.querySelector(".modal__linea").textContent = "Línea " + p.linea;
-    modal.querySelector(".modal__titulo").textContent = p.nombreCompleto;
-    modal.querySelector(".modal__metodo").textContent = p.metodo;
-
-    var ficha = modal.querySelector(".modal__ficha");
-    ficha.innerHTML = "";
-    ficha.appendChild(dato("Varietales", p.varietales));
-    ficha.appendChild(dato("Crianza", p.crianza));
-    if (p.temperatura) ficha.appendChild(dato("Servir a", p.temperatura));
-
-    modal.querySelector(".modal__desc").textContent = p.descripcion;
-
-    var extra = modal.querySelector(".modal__extra");
-    extra.innerHTML = "";
-    [["Notas de cata", p.notas], ["Maridaje", p.maridaje]].forEach(function (par) {
-      if (!par[1]) return;
-      var b = el("div", "modal__bloque");
-      b.appendChild(el("h4", "", par[0]));
-      b.appendChild(el("p", "", par[1]));
-      extra.appendChild(b);
-    });
-
-    var acc = modal.querySelector(".modal__acciones");
-    acc.innerHTML = "";
-    acc.appendChild(botonComprar(p));
-    if (!p.link) acc.appendChild(el("span", "nota", "Próximamente disponible"));
-
-    if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
-    modal.querySelector(".modal__cerrar").focus();
   }
 
   function dato(etiqueta, valor) {

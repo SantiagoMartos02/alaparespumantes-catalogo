@@ -6,8 +6,6 @@
    metodo          -> se muestra arriba del título
    crianza         -> tiempo en lías
    imagen          -> foto PNG sin fondo dentro de img/
-   notas, maridaje, temperatura -> OPCIONALES, se ven solo en "Ver info".
-                      Si quedan vacíos ("") no aparecen.
    link            -> URL del producto en Tienda Nube.
                       Vacío = botón deshabilitado con "Próximamente disponible".
    Para agregar un espumante: copiá un bloque { ... } dentro de "productos".
@@ -27,12 +25,9 @@ const LINEAS = [
         nombre: "Extra Brut",
         nombreCompleto: "Cataleya Extra Brut Charmat Corto",
         metodo: "Método Charmat corto",
-        crianza: "2 meses en lías",
-        varietales: "Chardonnay y Pinot Noir",
+        crianza: "3 a 4 meses en lías",
+        varietales: "Chardonnay 70% y Pinot Noir 30%",
         descripcion: "Expresividad aromática tropical y cítrica del Chardonnay junto a la estructura del Pinot Noir. Fresco, sorpresivo y con un toque de sutil cremosidad.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
         imagen: "img/cataleya-extra-brut.png",
         link: ""
       },
@@ -40,12 +35,9 @@ const LINEAS = [
         nombre: "Dulce Natural",
         nombreCompleto: "Cataleya Dulce Natural",
         metodo: "Método Charmat corto",
-        crianza: "2 meses en lías",
-        varietales: "Chardonnay y Pinot Noir",
-        descripcion: "Notas frescas, frutadas y florales con un final amable y seductor. Para los momentos que merecen un toque de dulzura.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
+        crianza: "3 a 4 meses en lías",
+        varietales: "Torrontés 70% y Chardonnay 30%",
+        descripcion: "Notas frescas, frutadas y florales del Torrontés, con la elegancia del Chardonnay y un final amable y seductor. Para los momentos que merecen un toque de dulzura.",
         imagen: "img/cataleya-dulce-natural.png",
         link: ""
       }
@@ -59,53 +51,41 @@ const LINEAS = [
       {
         nombre: "Extra Brut",
         nombreCompleto: "A La Par Extra Brut Charmat Largo",
-        metodo: "Método Charmat largo",
-        crianza: "4 a 6 meses en lías",
-        varietales: "Chardonnay y Pinot Noir",
+        metodo: "Método Charmat lungo",
+        crianza: "6 a 8 meses en lías",
+        varietales: "Chardonnay 60% y Pinot Noir 40%",
         descripcion: "La elegancia del Chardonnay y la intensidad del Pinot Noir, conjugadas gracias al reposo prolongado sobre levaduras. Un Extra Brut que refleja nuestra identidad.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
         imagen: "img/a-la-par-extra-brut.png",
-        link: ""
-      },
-      {
-        nombre: "Edición Especial Chardonnay",
-        nombreCompleto: "A La Par Edición Especial Chardonnay",
-        metodo: "Edición especial · partida limitada",
-        crianza: "4 a 6 meses en lías",
-        varietales: "Chardonnay",
-        descripcion: "La sutileza y la elegancia del Chardonnay en una edición especial de partida limitada. El tiempo en lías aporta una delicada complejidad.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
-        imagen: "img/a-la-par-edicion-especial-chardonnay.png",
-        link: ""
-      },
-      {
-        nombre: "Edición Especial Pinot Noir",
-        nombreCompleto: "A La Par Edición Especial Pinot Noir",
-        metodo: "Edición especial · partida limitada",
-        crianza: "4 a 6 meses en lías",
-        varietales: "Pinot Noir",
-        descripcion: "La estructura y la persistencia del Pinot Noir en una edición especial de partida limitada. El tiempo en lías aporta una delicada complejidad.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
-        imagen: "img/a-la-par-edicion-especial-pinot-noir.png",
         link: ""
       },
       {
         nombre: "Brut Nature Edición Especial",
         nombreCompleto: "A La Par Brut Nature Edición Especial",
         metodo: "Edición especial · Charmat largo",
-        crianza: "4 a 6 meses en lías",
-        varietales: "Chardonnay y Pinot Noir",
-        descripcion: "La sutileza del Chardonnay y la persistencia del Pinot Noir, sin azúcar agregada. El tiempo en lías aporta una delicada complejidad a esta edición especial de partida limitada.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
+        crianza: "8 a 10 meses en lías",
+        varietales: "Chardonnay 60% y Pinot Noir 40%",
+        descripcion: "La sutileza del Chardonnay y la persistencia del Pinot Noir. El tiempo en lías aporta una delicada complejidad a esta edición especial de partida limitada.",
         imagen: "img/a-la-par-brut-nature-edicion-especial.png",
+        link: ""
+      },
+      {
+        nombre: "Edición Especial Chardonnay",
+        nombreCompleto: "A La Par Edición Especial Chardonnay",
+        metodo: "Edición especial · Método Champenoise",
+        crianza: "24 meses en lías",
+        varietales: "Chardonnay 100%",
+        descripcion: "La sutileza y la elegancia del Chardonnay en una edición especial de partida limitada. El tiempo en lías aporta una delicada complejidad.",
+        imagen: "img/a-la-par-edicion-especial-chardonnay.png",
+        link: ""
+      },
+      {
+        nombre: "Edición Especial Pinot Noir",
+        nombreCompleto: "A La Par Edición Especial Pinot Noir",
+        metodo: "Edición especial · Método Champenoise",
+        crianza: "24 meses en lías",
+        varietales: "Pinot Noir 100%",
+        descripcion: "La estructura y la persistencia del Pinot Noir en una edición especial de partida limitada. El tiempo en lías aporta una delicada complejidad.",
+        imagen: "img/a-la-par-edicion-especial-pinot-noir.png",
         link: ""
       }
     ]
@@ -113,18 +93,15 @@ const LINEAS = [
   {
     titulo: "Gustavo Agostini Varietales",
     lema: "Tiempo. Pasión. Silencio.",
-    texto: "No todos los días se brinda con más de 40 meses de paciencia. Cada etiqueta de esta línea es una obra lenta y meticulosa: un homenaje al oficio, a la tierra y a las grandes celebraciones.",
+    texto: "No todos los días se brinda con 48 meses de paciencia. Cada etiqueta de esta línea es una obra lenta y meticulosa: un homenaje al oficio, a la tierra y a las grandes celebraciones.",
     productos: [
       {
         nombre: "Rosé",
         nombreCompleto: "Gustavo Agostini Rosé Champenoise",
         metodo: "Método Champenoise",
-        crianza: "Más de 40 meses en lías",
-        varietales: "Pinot Noir",
-        descripcion: "Frescura, complejidad y elegancia, con una acidez final equilibrada por el largo contacto sobre lías. Un Pinot Noir que refleja el silencio y el tiempo de la bodega.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
+        crianza: "48 meses en lías",
+        varietales: "Chardonnay 60% y Malbec 40%",
+        descripcion: "Frescura, complejidad y elegancia, con una acidez final equilibrada por el largo contacto sobre lías. Un rosé que refleja el silencio y el tiempo de la bodega.",
         imagen: "img/agostini-rose.png",
         link: ""
       },
@@ -132,12 +109,9 @@ const LINEAS = [
         nombre: "Blanc de Blanc",
         nombreCompleto: "Gustavo Agostini Blanc de Blanc Champenoise",
         metodo: "Método Champenoise",
-        crianza: "Más de 40 meses en lías",
-        varietales: "Chardonnay",
+        crianza: "48 meses en lías",
+        varietales: "Chardonnay 100%",
         descripcion: "Elaborado íntegramente con uvas Chardonnay. Delicadeza, finura y una crianza prolongada que aporta profundidad a cada copa.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
         imagen: "img/agostini-blanc-de-blanc.png",
         link: ""
       },
@@ -145,12 +119,9 @@ const LINEAS = [
         nombre: "Blanc de Noir",
         nombreCompleto: "Gustavo Agostini Blanc de Noir Champenoise",
         metodo: "Método Champenoise",
-        crianza: "Más de 40 meses en lías",
-        varietales: "Pinot Noir",
+        crianza: "48 meses en lías",
+        varietales: "Pinot Noir 100%",
         descripcion: "Nacido de uvas Pinot Noir: estructura, carácter y cremosidad, con la frescura y la acidez equilibrada que dan los años sobre lías.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
         imagen: "img/agostini-blanc-de-noir.png",
         link: ""
       },
@@ -158,12 +129,9 @@ const LINEAS = [
         nombre: "Sauvignon Blanc",
         nombreCompleto: "Gustavo Agostini Sauvignon Blanc Champenoise",
         metodo: "Método Champenoise",
-        crianza: "Más de 40 meses en lías",
-        varietales: "Sauvignon Blanc",
+        crianza: "48 meses en lías",
+        varietales: "Sauvignon Blanc 100%",
         descripcion: "La aromática intensa y fresca del Sauvignon Blanc, con la complejidad que aporta la larga crianza sobre lías. Una expresión única del oficio.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
         imagen: "img/agostini-sauvignon-blanc.png",
         link: ""
       }
@@ -172,18 +140,15 @@ const LINEAS = [
   {
     titulo: "Gustavo Agostini Cuvée",
     lema: "El ícono de la casa.",
-    texto: "La máxima expresión del oficio: un corte elaborado por método tradicional, con más de 40 meses de paciencia sobre lías.",
+    texto: "La máxima expresión del oficio: un corte elaborado por método tradicional, con seis años de guarda.",
     productos: [
       {
         nombre: "Cuvée Brut Nature",
         nombreCompleto: "Gustavo Agostini Cuvée Brut Nature Champenoise",
         metodo: "Método Champenoise",
-        crianza: "Más de 40 meses en lías",
-        varietales: "Chardonnay y Pinot Noir",
+        crianza: "6 años de guarda",
+        varietales: "Chardonnay 50% y Pinot Noir 50%",
         descripcion: "El ícono de la casa. La máxima expresión del oficio, con frescura, complejidad y elegancia, para brindar por lo que realmente importa.",
-        notas: "",
-        maridaje: "",
-        temperatura: "",
         imagen: "img/agostini-cuvee-brut-nature.png",
         link: ""
       }

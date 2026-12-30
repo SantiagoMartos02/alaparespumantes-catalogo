@@ -6,6 +6,8 @@
    metodo          -> se muestra arriba del título
    crianza         -> tiempo en lías
    imagen          -> foto PNG sin fondo dentro de img/
+   aviso           -> OPCIONAL: texto debajo del botón mientras no haya link
+                      (si falta, dice "Próximamente disponible").
    link            -> URL del producto en Tienda Nube.
                       Vacío = botón deshabilitado con "Próximamente disponible".
    Para agregar un espumante: copiá un bloque { ... } dentro de "productos".
@@ -59,8 +61,8 @@ const LINEAS = [
         link: ""
       },
       {
-        nombre: "Brut Nature Edición Especial",
-        nombreCompleto: "A La Par Brut Nature Edición Especial",
+        nombre: "Edición Especial Brut Nature",
+        nombreCompleto: "A La Par Edición Especial Brut Nature",
         metodo: "Edición especial · Charmat largo",
         crianza: "8 a 10 meses en lías",
         varietales: "Chardonnay 60% y Pinot Noir 40%",
@@ -113,6 +115,7 @@ const LINEAS = [
         varietales: "Chardonnay 100%",
         descripcion: "Elaborado íntegramente con uvas Chardonnay. Delicadeza, finura y una crianza prolongada que aporta profundidad a cada copa.",
         imagen: "img/agostini-blanc-de-blanc.png",
+        aviso: "Próximamente Stock",
         link: ""
       },
       {
@@ -133,6 +136,7 @@ const LINEAS = [
         varietales: "Sauvignon Blanc 100%",
         descripcion: "La aromática intensa y fresca del Sauvignon Blanc, con la complejidad que aporta la larga crianza sobre lías. Una expresión única del oficio.",
         imagen: "img/agostini-sauvignon-blanc.png",
+        aviso: "Próximamente Stock",
         link: ""
       }
     ]
@@ -150,6 +154,7 @@ const LINEAS = [
         varietales: "Chardonnay 50% y Pinot Noir 50%",
         descripcion: "El ícono de la casa. La máxima expresión del oficio, con frescura, complejidad y elegancia, para brindar por lo que realmente importa.",
         imagen: "img/agostini-cuvee-brut-nature.png",
+        aviso: "Próximamente Stock",
         link: ""
       }
     ]

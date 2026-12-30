@@ -35,7 +35,7 @@
   function compra(p) {
     var caja = el("div", "card__compra");
     caja.appendChild(botonComprar(p));
-    if (!p.link) caja.appendChild(el("span", "nota", "Próximamente disponible"));
+    if (!p.link) caja.appendChild(el("span", "nota", p.aviso || "Próximamente disponible"));
     return caja;
   }
 
